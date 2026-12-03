@@ -363,6 +363,22 @@
     <button class="btn-next" id="btnVoltarInicio">Voltar ao início</button>
   </div>
  
+
+<!-- Homenagem especial de 14 de novembro -->
+<div id="vitoriaSurprise" class="vitoria-surprise" aria-hidden="true">
+  <button type="button" class="vitoria-close" id="vitoriaClose" aria-label="Fechar homenagem">&times;</button>
+  <iframe title="Homenagem para tia Vitória" src="buque-girassois-vitoria.html"></iframe>
+  <button type="button" class="vitoria-dismiss" id="vitoriaDismiss">Não mostrar novamente hoje</button>
+</div>
+<style>
+.vitoria-surprise{display:none;position:fixed;inset:0;z-index:99999;background:#000}
+.vitoria-surprise.is-visible{display:block}
+.vitoria-surprise iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vitoria-close{position:absolute;z-index:2;right:14px;top:12px;width:42px;height:42px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.vitoria-dismiss{position:absolute;z-index:2;right:16px;bottom:14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 16px;background:rgba(0,0,0,.62);color:#fff;font:600 12px Inter,sans-serif;cursor:pointer}
+@media(max-width:600px){.vitoria-dismiss{right:12px;bottom:12px;font-size:11px;padding:9px 13px}}
+</style>
+
 <!-- Containers de questionários -->
 <div class="questionnaire-container" id="ambientalContainer">
   <h1>Eixo Ambiental</h1>
@@ -862,6 +878,32 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btnSobre').addEventListener('click', () => {
     document.getElementById('mainContainer').style.display='none';
     showContainer('sobreContainer');
+    mostrarHomenagemVitoria();
+  });
+
+  // Homenagem disponível em Sobre Nós apenas no dia 14 de novembro.
+  const vitoriaModal = document.getElementById('vitoriaSurprise');
+  const vitoriaKey = 'sobreESG_vitoria_jaNaoMostrar_';
+  function dataLocalHoje() {
+    const d = new Date();
+    return String(d.getFullYear()) + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function mostrarHomenagemVitoria() {
+    const hoje = dataLocalHoje();
+    if (hoje.slice(5) !== '11-14' || localStorage.getItem(vitoriaKey + hoje) === '1') return;
+    vitoriaModal.classList.add('is-visible');
+    vitoriaModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function fecharHomenagemVitoria() {
+    vitoriaModal.classList.remove('is-visible');
+    vitoriaModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('vitoriaClose').addEventListener('click', fecharHomenagemVitoria);
+  document.getElementById('vitoriaDismiss').addEventListener('click', () => {
+    localStorage.setItem(vitoriaKey + dataLocalHoje(), '1');
+    fecharHomenagemVitoria();
   });
 
   // Botão Voltar ao início na tela Sobre Nós
