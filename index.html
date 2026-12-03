@@ -889,24 +889,29 @@ document.addEventListener('DOMContentLoaded', () => {
     return String(d.getFullYear()) + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
   function mostrarHomenagemVitoria() {
+    const agora = new Date();
+    const inicioTeste = new Date(2026, 11, 3, 0, 0, 0, 0);
+    const fimTeste = new Date(2026, 11, 4, 0, 0, 0, 0);
+    const testeHoje = agora >= inicioTeste && agora < fimTeste;
     const hoje = dataLocalHoje();
-    // Liberação temporária de teste: somente em 03/12/2026, até a virada do dia.
-    const testeHoje = hoje === '2026-12-03';
     const chaveDispensa = vitoriaKey + hoje + (testeHoje ? '_teste' : '');
     if ((!testeHoje && hoje.slice(5) !== '11-14') || localStorage.getItem(chaveDispensa) === '1') return;
+    vitoriaModal.style.display = 'block';
     vitoriaModal.classList.add('is-visible');
     vitoriaModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   }
   function fecharHomenagemVitoria() {
     vitoriaModal.classList.remove('is-visible');
+    vitoriaModal.style.display = 'none';
     vitoriaModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
   document.getElementById('vitoriaClose').addEventListener('click', fecharHomenagemVitoria);
   document.getElementById('vitoriaDismiss').addEventListener('click', () => {
+    const agora = new Date();
+    const testeHoje = agora >= new Date(2026, 11, 3, 0, 0, 0, 0) && agora < new Date(2026, 11, 4, 0, 0, 0, 0);
     const hoje = dataLocalHoje();
-    const testeHoje = hoje === '2026-12-03';
     localStorage.setItem(vitoriaKey + hoje + (testeHoje ? '_teste' : ''), '1');
     fecharHomenagemVitoria();
   });
