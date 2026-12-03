@@ -890,7 +890,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function mostrarHomenagemVitoria() {
     const hoje = dataLocalHoje();
-    if (hoje.slice(5) !== '11-14' || localStorage.getItem(vitoriaKey + hoje) === '1') return;
+    // Liberação temporária de teste: somente em 03/12/2026, até a virada do dia.
+    const testeHoje = hoje === '2026-12-03';
+    const chaveDispensa = vitoriaKey + hoje + (testeHoje ? '_teste' : '');
+    if ((!testeHoje && hoje.slice(5) !== '11-14') || localStorage.getItem(chaveDispensa) === '1') return;
     vitoriaModal.classList.add('is-visible');
     vitoriaModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -902,7 +905,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   document.getElementById('vitoriaClose').addEventListener('click', fecharHomenagemVitoria);
   document.getElementById('vitoriaDismiss').addEventListener('click', () => {
-    localStorage.setItem(vitoriaKey + dataLocalHoje(), '1');
+    const hoje = dataLocalHoje();
+    const testeHoje = hoje === '2026-12-03';
+    localStorage.setItem(vitoriaKey + hoje + (testeHoje ? '_teste' : ''), '1');
     fecharHomenagemVitoria();
   });
 
